@@ -13,8 +13,9 @@
    COLOUR white paper, cobalt ink #1f3fd6 dominant, highlighter yellow support, tomato accent
    TYPE IBM Plex Sans KR 700 + 400
    LAYOUT laptop: month (wide) | agenda; phone: title, month, agenda stacked */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10131f);--ink:light-dark(#141826,#eef0f8);--mut:light-dark(#5c6378,#9aa1b8);--line:light-dark(#e3e6ef,#262b3d);--cob:light-dark(#1f3fd6,#7d93ff);--cobbg:light-dark(#1f3fd6,#22307a);--hl:light-dark(#fff3a3,#4a4316);--tom:light-dark(#e8452c,#ff7a62);--card:light-dark(#f6f7fb,#171b2b)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#ffffff;--ink:#141826;--mut:#5c6378;--line:#e3e6ef;--cob:#1f3fd6;--cobbg:#1f3fd6;--hl:#fff3a3;--tom:#e8452c;--card:#f6f7fb;--addink:#141826;--sel:#fff3a3;--priink:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#10131f;--ink:#eef0f8;--mut:#9aa1b8;--line:#262b3d;--cob:#7d93ff;--cobbg:#22307a;--hl:#4a4316;--tom:#ff7a62;--card:#171b2b;--addink:#fff3a3;--sel:#2b2a17;--priink:#10131f}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#10131f;--ink:#eef0f8;--mut:#9aa1b8;--line:#262b3d;--cob:#7d93ff;--cobbg:#22307a;--hl:#4a4316;--tom:#ff7a62;--card:#171b2b;--addink:#fff3a3;--sel:#2b2a17;--priink:#10131f}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
@@ -27,8 +28,7 @@ button{cursor:pointer}
 .nav button,.ghost{min-height:44px;min-width:44px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;border-radius:10px;padding:0 14px}
 .nav button:hover{background:rgba(255,255,255,.14)}
 .month{font-size:20px;font-weight:700;min-width:7.5em;text-align:center;white-space:nowrap}
-.add{min-height:44px;border:0;border-radius:10px;background:var(--hl);color:#141826;font-weight:700;padding:0 18px}
-:root[data-theme=dark] .add{color:#fff3a3}
+.add{min-height:44px;border:0;border-radius:10px;background:var(--hl);color:var(--addink);font-weight:700;padding:0 18px}
 .wrap{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:0;max-width:1320px;margin:0 auto}
 .cal{padding:20px max(3vw,16px) 28px;border-right:1px solid var(--line)}
 .dow,.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
@@ -38,8 +38,7 @@ button{cursor:pointer}
 .cell{border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:transparent;text-align:left;min-height:96px;padding:6px 7px;display:flex;flex-direction:column;gap:3px;overflow:hidden}
 .cell:hover{background:var(--card)}
 .cell.out .n{opacity:.35}
-.cell.sel{background:var(--hl)}
-:root[data-theme=dark] .cell.sel{background:#2b2a17}
+.cell.sel{background:var(--sel)}
 .n{font-size:14px;font-weight:700;width:28px;height:28px;display:grid;place-items:center;border-radius:50%}
 .cell.sun .n{color:var(--tom)}
 .cell.today .n{background:var(--cob);color:#fff}
@@ -83,8 +82,7 @@ form input,form select,form textarea{min-height:44px;border:1px solid var(--line
 form textarea{min-height:72px;resize:vertical}
 .fb{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:4px}
 .btn{min-height:44px;border-radius:10px;padding:0 18px;border:1px solid var(--line);background:transparent}
-.btn.pri{background:var(--cob);border-color:var(--cob);color:#fff;font-weight:700}
-:root[data-theme=dark] .btn.pri{color:#10131f}
+.btn.pri{background:var(--cob);border-color:var(--cob);color:var(--priink);font-weight:700}
 .btn.del{color:var(--tom);margin-right:auto}
 .err{color:var(--tom);font-size:14px;min-height:1em;margin:0}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(140%);background:#141826;color:#fff;border-radius:12px;padding:10px 10px 10px 16px;display:flex;gap:12px;align-items:center;transition:transform .25s;z-index:9;max-width:calc(100vw - 24px)}
